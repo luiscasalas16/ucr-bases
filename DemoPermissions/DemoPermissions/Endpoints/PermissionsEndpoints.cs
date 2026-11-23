@@ -7,14 +7,12 @@ internal static class PermissionsEndpoints
         var readgroup = builder.MapGroup("/read").WithTags("Read Permissions Examples");
 
         readgroup.MapGet("/GetEmpleadosEf", GetEmpleadosEf);
-        readgroup.MapGet("/GetEmpleadosSql", GetEmpleadosSql);
-        readgroup.MapGet("/GetEmpleadosUsp", GetEmpleadosUsp);
+        readgroup.MapGet("/GetEmpleadosSp", GetEmpleadosSp);
 
         var writegroup = builder.MapGroup("/write").WithTags("Write Permissions Examples");
 
         writegroup.MapGet("/InsertEmpleadoEf", InsertEmpleadoEf);
-        writegroup.MapGet("/InsertEmpleadoSql", InsertEmpleadoSql);
-        writegroup.MapGet("/InsertEmpleadoUsp", InsertEmpleadoUsp);
+        writegroup.MapGet("/InsertEmpleadoSp", InsertEmpleadoSp);
 
         var databasegroup = builder.MapGroup("/database").WithTags("Database Permissions Examples");
 
@@ -32,19 +30,7 @@ internal static class PermissionsEndpoints
             .ToListAsync();
     }
 
-    static Task<List<EmpleadoDto>> GetEmpleadosSql([FromServices] EmpresaContext context)
-    {
-        // WARNING: Do not embed SQL directly in C# code.
-        return context
-            .Database.SqlQuery<EmpleadoDto>(
-                @$"SELECT Cedula, Nombre, Apellidos, Correo, Salario
-                    FROM rh.Empleado AS e
-                    WHERE DepartamentoNumero = 1"
-            )
-            .ToListAsync();
-    }
-
-    static Task<List<EmpleadoDto>> GetEmpleadosUsp([FromServices] EmpresaContext context)
+    static Task<List<EmpleadoDto>> GetEmpleadosSp([FromServices] EmpresaContext context)
     {
         return context.Database.SqlQuery<EmpleadoDto>($"EXEC rh.spGetEmpleados 1").ToListAsync();
     }
@@ -58,22 +44,7 @@ internal static class PermissionsEndpoints
         await context.SaveChangesAsync();
     }
 
-    static async Task InsertEmpleadoSql([FromServices] EmpresaContext context)
-    {
-        var empleadoFake = Faker.GenerateEmpleadoFake();
-
-        // WARNING: Do not embed SQL directly in C# code.
-        await context.Database.ExecuteSqlAsync(
-            @$"INSERT INTO rh.Empleado (Cedula, Nombre, Apellidos, FechaNacimiento, Direccion,
-                          Correo, Salario, DepartamentoNumero, SupervidorCedula)
-                   VALUES ({empleadoFake.Cedula}, {empleadoFake.Nombre}, {empleadoFake.Apellidos}, {empleadoFake.FechaNacimiento}, {empleadoFake.Direccion},
-                          {empleadoFake.Correo}, {empleadoFake.Salario}, {empleadoFake.DepartamentoNumero}, {empleadoFake.SupervidorCedula});"
-        );
-
-        await context.SaveChangesAsync();
-    }
-
-    static async Task InsertEmpleadoUsp([FromServices] EmpresaContext context)
+    static async Task InsertEmpleadoSp([FromServices] EmpresaContext context)
     {
         var empleadoFake = Faker.GenerateEmpleadoFake();
 
