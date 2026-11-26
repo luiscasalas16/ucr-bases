@@ -89,6 +89,17 @@ internal static class InjectionEndpoints
     )
     {
         return context.Empleados.FromSql($"EXEC rh.spSearchEmpleados7 {nombre}").ToListAsync();
+        /*
+        CREATE OR ALTER PROCEDURE rh.spSearchEmpleados7
+            @Nombre VARCHAR(100)
+        AS
+        BEGIN
+            SET @Nombre = '%'+@Nombre+'%'
+    
+            SELECT * FROM rh.Empleado WHERE Nombre LIKE @Nombre;
+        END
+        GO
+        */
     }
 
     static Task<List<Empleado>> SearchEmpleados8(
@@ -97,6 +108,19 @@ internal static class InjectionEndpoints
     )
     {
         return context.Empleados.FromSql($"EXEC rh.spSearchEmpleados8 {nombre}").ToListAsync();
+        /*
+        CREATE OR ALTER PROCEDURE rh.spSearchEmpleados8
+            @Nombre VARCHAR(100)
+        AS
+        BEGIN
+            SET @Nombre = '%'+@Nombre+'%'
+
+            DECLARE @sql NVARCHAR(MAX);
+            SET @sql = N'SELECT * FROM rh.Empleado WHERE Nombre LIKE @Nombre';
+            EXEC sp_executesql @sql, N'@Nombre VARCHAR(100)', @Nombre;
+        END
+        GO
+        */
     }
 
     static Task<List<Empleado>> SearchEmpleados9(
@@ -105,6 +129,19 @@ internal static class InjectionEndpoints
     )
     {
         return context.Empleados.FromSql($"EXEC rh.spSearchEmpleados9 {nombre}").ToListAsync();
+        /*
+        CREATE OR ALTER PROCEDURE rh.spSearchEmpleados9
+            @Nombre VARCHAR(100)
+        AS
+        BEGIN
+            SET @Nombre = '%'+@Nombre+'%'
+        
+            DECLARE @sql NVARCHAR(MAX);
+            SET @sql = N'SELECT * FROM rh.Empleado WHERE Nombre LIKE ''' + @Nombre + '''';
+            EXEC sp_executesql @sql, N'@Nombre VARCHAR(100)', @Nombre;
+        END
+        GO
+         */
     }
 
     static Task<List<Empleado>> SearchEmpleados10(
@@ -113,5 +150,18 @@ internal static class InjectionEndpoints
     )
     {
         return context.Empleados.FromSql($"EXEC rh.spSearchEmpleados10 {nombre}").ToListAsync();
+        /*
+        CREATE OR ALTER PROCEDURE rh.spSearchEmpleados10
+            @Nombre VARCHAR(100)
+        AS
+        BEGIN
+            SET @Nombre = '%'+@Nombre+'%'
+    
+            DECLARE @sql NVARCHAR(MAX);
+            SET @sql = N'SELECT * FROM rh.Empleado WHERE Nombre LIKE ''' + @Nombre + '''';
+            EXEC sp_executesql @sql;
+        END
+        GO
+        */
     }
 }

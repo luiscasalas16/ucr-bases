@@ -8,3 +8,6 @@ dotnet_diagnostic.EF1002.severity = none
 
 # EF1003: Risk of vulnerability to SQL injection.
 dotnet_diagnostic.EF1003.severity = none
+
+# S125: Sections of code should not be commented out
+dotnet_diagnostic.S125.severity = none
