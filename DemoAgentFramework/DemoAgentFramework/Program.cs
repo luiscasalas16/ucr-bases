@@ -1,11 +1,4 @@
-global using DemoAgentFramework.Endpoints;
-using System.ClientModel;
-using System.ClientModel.Primitives;
-using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.Hosting;
-using Microsoft.Extensions.AI;
-using OpenAI;
-using OpenAI.Chat;
+using DemoAgentFramework.Endpoints;
 
 namespace DemoAgentFramework;
 

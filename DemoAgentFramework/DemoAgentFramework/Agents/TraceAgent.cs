@@ -6,6 +6,9 @@ using OpenAI.Chat;
 
 namespace DemoAgentFramework.Agents;
 
+/// <summary>
+/// Creates an agent that answers questions using the configured chat model and writes token usage and remaining quota to the console.
+/// </summary>
 internal static class TraceAgent
 {
     public static AIAgent Create(IConfiguration configuration)
@@ -21,6 +24,7 @@ internal static class TraceAgent
             new OpenAIClientOptions
             {
                 Endpoint = endpoint,
+                // The transport sends HTTP requests to the provider through ApiTokenHandler.
                 Transport = new HttpClientPipelineTransport(new HttpClient(new ApiTokenHandler())),
             }
         );
@@ -45,6 +49,7 @@ internal static class TraceAgent
         {
             var response = await base.SendAsync(request, cancellationToken);
 
+            // These optional proxy headers report token usage for the request and the remaining quota.
             if (response.Headers.TryGetValues("x-tokens-consumed", out var consumed))
                 Console.WriteLine($"Tokens consumed in call: {consumed.First()}");
 

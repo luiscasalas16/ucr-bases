@@ -14,6 +14,7 @@ internal static class AgentEndpoints
         return builder;
     }
 
+    // Both routes read question from the query string and use the default value if it is omitted.
     static async Task<Answer> BasicMessage(
         IConfiguration configuration,
         string question = "What is the largest city in Costa Rica?"
@@ -38,5 +39,6 @@ internal static class AgentEndpoints
         return new Answer(response.Text);
     }
 
+    // ASP.NET Core returns the agent's answer in the JSON text property.
     internal record Answer(string Text);
 }
