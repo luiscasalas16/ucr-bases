@@ -1,0 +1,42 @@
+﻿using DemoAgentFramework.Agents;
+
+namespace DemoAgentFramework.Endpoints;
+
+internal static class AgentEndpoints
+{
+    public static IEndpointRouteBuilder MapAgentEndpoints(this IEndpointRouteBuilder builder)
+    {
+        var agentGroup = builder.MapGroup("/agent").WithTags("Agent Examples");
+
+        agentGroup.MapGet("/BasicMessage", BasicMessage);
+        agentGroup.MapGet("/TraceMessage", TraceMessage);
+
+        return builder;
+    }
+
+    static async Task<Answer> BasicMessage(
+        IConfiguration configuration,
+        string question = "What is the largest city in Costa Rica?"
+    )
+    {
+        var agent = BasicAgent.Create(configuration);
+
+        var response = await agent.RunAsync(question);
+
+        return new Answer(response.Text);
+    }
+
+    static async Task<Answer> TraceMessage(
+        IConfiguration configuration,
+        string question = "What is the largest city in Costa Rica?"
+    )
+    {
+        var agent = TraceAgent.Create(configuration);
+
+        var response = await agent.RunAsync(question);
+
+        return new Answer(response.Text);
+    }
+
+    internal record Answer(string Text);
+}
