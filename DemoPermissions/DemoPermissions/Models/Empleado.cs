@@ -18,5 +18,5 @@ public partial class Empleado
 
     public int DepartamentoNumero { get; set; }
 
-    public string? SupervidorCedula { get; set; }
+    public string? SupervisorCedula { get; set; }
 }

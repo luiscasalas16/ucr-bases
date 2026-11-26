@@ -58,7 +58,7 @@ internal static class PermissionsEndpoints
                     @Correo = {empleadoFake.Correo},
                     @Salario = {empleadoFake.Salario},
                     @DepartamentoNumero = {empleadoFake.DepartamentoNumero},
-                    @SupervidorCedula = {empleadoFake.SupervidorCedula}"
+                    @SupervidorCedula = {empleadoFake.SupervisorCedula}"
         );
     }
 
