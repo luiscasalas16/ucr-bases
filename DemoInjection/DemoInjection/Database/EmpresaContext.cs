@@ -36,7 +36,7 @@ internal partial class EmpresaContext : DbContext
             entity.Property(e => e.Direccion).HasMaxLength(200).IsUnicode(false);
             entity.Property(e => e.FechaNacimiento).HasColumnType("datetime");
             entity.Property(e => e.Nombre).HasMaxLength(100).IsUnicode(false);
-            entity.Property(e => e.SupervidorCedula).HasMaxLength(10).IsUnicode(false);
+            entity.Property(e => e.SupervisorCedula).HasMaxLength(10).IsUnicode(false);
         });
     }
 }

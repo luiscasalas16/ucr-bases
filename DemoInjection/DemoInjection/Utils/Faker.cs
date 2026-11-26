@@ -14,7 +14,7 @@
                 FechaNacimiento = faker.Person.DateOfBirth,
                 Direccion = faker.Address.StreetName(),
                 Correo = faker.Internet.Email(),
-                SupervidorCedula = null,
+                SupervisorCedula = null,
                 Salario = faker.Random.Number(0, 5000),
                 DepartamentoNumero = faker.PickRandom(1, 2, 3),
             };
